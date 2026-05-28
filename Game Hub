@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Drive U 7 – Games Hub</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: Arial, sans-serif;
+      background: #111;
+      color: #eee;
+      display: flex;
+      min-height: 100vh;
+    }
+    /* Sidebar */
+    #sidebar {
+      width: 230px;
+      background: #181818;
+      border-right: 1px solid #333;
+      padding: 20px 15px;
+    }
+    #logo {
+      font-size: 20px;
+      font-weight: bold;
+      margin-bottom: 20px;
+      color: #ffd54a;
+    }
+    .nav-section-title {
+      font-size: 12px;
+      text-transform: uppercase;
+      color: #888;
+      margin: 15px 0 5px;
+    }
+    .nav-link {
+      display: block;
+      padding: 8px 10px;
+      margin-bottom: 4px;
+      border-radius: 4px;
+      color: #ddd;
+      text-decoration: none;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    .nav-link:hover {
+      background: #262626;
+    }
+    .nav-link.active {
+      background: #3949ab;
+      color: #fff;
+    }
+
+    /* Main */
+    #main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      background: #101010;
+    }
+    #topbar {
+      height: 50px;
+      border-bottom: 1px solid #333;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 15px;
+      background: #151515;
+    }
+    #topbar-title {
+      font-size: 16px;
+      font-weight: 600;
+    }
+    #search {
+      padding: 5px 8px;
+      border-radius: 4px;
+      border: 1px solid #444;
+      background: #202020;
+      color: #eee;
+      font-size: 13px;
+      width: 200px;
+    }
+
+    #content {
+      padding: 15px;
+      overflow: auto;
+    }
+    h1 {
+      font-size: 22px;
+      margin-bottom: 10px;
+    }
+    p.desc {
+      font-size: 13px;
+      color: #aaa;
+      margin-bottom: 15px;
+    }
+
+    /* Game grid */
+    .game-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 12px;
+    }
+    .game-card {
+      background: #181818;
+      border-radius: 6px;
+      padding: 10px;
+      border: 1px solid #262626;
+      cursor: pointer;
+      transition: transform 0.1s, box-shadow 0.1s, border 0.1s;
+    }
+    .game-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+      border-color: #3949ab;
+    }
+    .game-title {
+      font-size: 14px;
+      margin-bottom: 4px;
+    }
+    .game-tag {
+      font-size: 11px;
+      color: #999;
+    }
+
+    /* Game viewer */
+    #viewer {
+      margin-top: 20px;
+    }
+    #viewer-title {
+      font-size: 16px;
+      margin-bottom: 8px;
+    }
+    #game-frame {
+      width: 100%;
+      height: 480px;
+      border: 1px solid #333;
+      border-radius: 6px;
+      background: #000;
+    }
+    iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+  </style>
+</head>
+<body>
+  <div id="sidebar">
+    <div id="logo">Drive U 7</div>
+
+    <div class="nav-section-title">Main</div>
+    <a class="nav-link active" onclick="showSection('games')">Games</a>
+    <a class="nav-link" onclick="showSection('about')">About</a>
+
+    <div class="nav-section-title">Categories</div>
+    <a class="nav-link" onclick="filterGames('all')">All</a>
+    <a class="nav-link" onclick="filterGames('arcade')">Arcade</a>
+    <a class="nav-link" onclick="filterGames('puzzle')">Puzzle</a>
+    <a class="nav-link" onclick="filterGames('racing')">Racing</a>
+  </div>
+
+  <div id="main">
+    <div id="topbar">
+      <div id="topbar-title">Games Hub</div>
+      <input id="search" placeholder="Search games..." oninput="searchGames(this.value)">
+    </div>
+
+    <div id="content">
+      <!-- Games section -->
+      <div id="section-games">
+        <h1>Games</h1>
+        <p class="desc">Click a game to load it in the player below. All games are browser-based and kid-friendly.</p>
+
+        <div class="game-grid" id="game-grid">
+          <!-- Example games – change the URLs to your own hosted HTML games -->
+          <div class="game-card" data-name="Catch the Cheese" data-tag="arcade">
+            <div class="game-title">Catch the Cheese</div>
+            <div class="game-tag">Arcade • Clicker</div>
+            <button style="display:none;"></button>
+          </div>
+
+          <div class="game-card" data-name="Space Runner" data-tag="arcade">
+            <div class="game-title">Space Runner</div>
+            <div class="game-tag">Arcade • Runner</div>
+          </div>
+
+          <div class="game-card" data-name="Block Puzzle" data-tag="puzzle">
+            <div class="game-title">Block Puzzle</div>
+            <div class="game-tag">Puzzle</div>
+          </div>
+
+          <div class="game-card" data-name="Mini Racer" data-tag="racing">
+            <div class="game-title">Mini Racer</div>
+            <div class="game-tag">Racing</div>
+          </div>
+        </div>
+
+        <div id="viewer">
+          <div id="viewer-title">Select a game to start playing</div>
+          <div id="game-frame">
+            <!-- Game iframe injected here -->
+          </div>
+        </div>
+      </div>
+
+      <!-- About section -->
+      <div id="section-about" style="display:none;">
+        <h1>About</h1>
+        <p class="desc">
+          This is a simple browser game hub made for fun and learning.  
+          Use it responsibly and follow your school’s rules.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Map game names to URLs (change these to your own hosted game links)
+    const GAME_URLS = {
+      "Catch the Cheese": "games/catch-the-cheese/index.html",
+      "Space Runner": "games/space-runner/index.html",
+      "Block Puzzle": "games/block-puzzle/index.html",
+      "Mini Racer": "games/mini-racer/index.html"
+    };
+
+    const gameGrid = document.getElementById('game-grid');
+    const viewerTitle = document.getElementById('viewer-title');
+    const gameFrame = document.getElementById('game-frame');
+
+    function loadGame(name) {
+      const url = GAME_URLS[name];
+      if (!url) {
+        viewerTitle.textContent = "Game not configured yet.";
+        gameFrame.innerHTML = "";
+        return;
+      }
+      viewerTitle.textContent = name;
+      gameFrame.innerHTML = '<iframe src="' + url + '"></iframe>';
+    }
+
+    gameGrid.addEventListener('click', (e) => {
+      const card = e.target.closest('.game-card');
+      if (!card) return;
+      const name = card.getAttribute('data-name');
+      loadGame(name);
+    });
+
+    function showSection(id) {
+      document.getElementById('section-games').style.display = (id === 'games') ? 'block' : 'none';
+      document.getElementById('section-about').style.display = (id === 'about') ? 'block' : 'none';
+    }
+
+    function filterGames(tag) {
+      const cards = document.querySelectorAll('.game-card');
+      cards.forEach(card => {
+        const cardTag = card.getAttribute('data-tag');
+        if (tag === 'all' || cardTag === tag) {
+          card.style.display = 'block';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+
+    function searchGames(query) {
+      query = query.toLowerCase();
+      const cards = document.querySelectorAll('.game-card');
+      cards.forEach(card => {
+        const name = card.getAttribute('data-name').toLowerCase();
+        card.style.display = name.includes(query) ? 'block' : 'none';
+      });
+    }
+  </script>
+</body>
+</html>
